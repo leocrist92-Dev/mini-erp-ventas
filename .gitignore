@@ -1,0 +1,22 @@
+Dependencias de Composer
+
+/vendor/
+
+Variables de entorno sensibles
+
+.env
+
+Logs y archivos temporales
+
+/storage/logs/.log
+!/storage/logs/.gitkeep
+/storage/temp/
+!/storage/temp/.gitkeep
+
+Archivos de sistema operativo e IDEs
+
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+*.swp
