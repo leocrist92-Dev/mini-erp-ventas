@@ -12,6 +12,6 @@ Options -Indexes
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-<FilesMatch "^."> 
+<FilesMatch "^\."> 
     Require all denied
 </FilesMatch>
