@@ -33,7 +33,8 @@ class CsrfMiddleware
             }
 
             Session::flash('error', 'Token de seguridad inválido o sesión expirada. Intente nuevamente.');
-            $referer = $_SERVER['HTTP_REFERER'] ?? '/login';
+            $defaultLogin = (defined('BASE_URL') ? BASE_URL : '') . '/login';
+            $referer      = $_SERVER['HTTP_REFERER'] ?? $defaultLogin;
             header('Location: ' . $referer);
             exit;
         }

@@ -23,6 +23,7 @@ if (file_exists(BASE_PATH . '/.env')) {
 
 // 3. Cargar configuración global y establecer zona horaria
 $appConfig = require BASE_PATH . '/config/app.php';
+require_once BASE_PATH . '/config/database.php';
 date_default_timezone_set($appConfig['timezone']);
 
 // 4. Manejador global de excepciones no capturadas con registro en log
@@ -90,8 +91,18 @@ $uri    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 
 // Soporte en caso de ejecutar dentro de un subdirectorio (ej. /mini-erp-ventas/public)
 $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
-if ($scriptDir !== '/' && $scriptDir !== '' && str_starts_with($uri, $scriptDir)) {
-    $uri = substr($uri, strlen($scriptDir)) ?: '/';
+$baseUrl   = ($scriptDir !== '/' && $scriptDir !== '') ? rtrim($scriptDir, '/') : '';
+define('BASE_URL', $baseUrl);
+
+if (BASE_URL !== '' && str_starts_with($uri, BASE_URL)) {
+    $uri = substr($uri, strlen(BASE_URL)) ?: '/';
+}
+
+// Normalizar si se accede directamente incluyendo /index.php en la URL
+if ($uri === '/index.php') {
+    $uri = '/';
+} elseif (str_starts_with($uri, '/index.php/')) {
+    $uri = substr($uri, strlen('/index.php')) ?: '/';
 }
 
 $router->dispatch($method, $uri);

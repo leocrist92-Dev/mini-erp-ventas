@@ -18,6 +18,18 @@
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
     <!-- Estilos Personalizados Mini-ERP -->
     <link href="/assets/css/erp-custom.css" rel="stylesheet">
+    <script>
+        window.APP_BASE_URL = <?= json_encode(defined('BASE_URL') ? BASE_URL : '') ?>;
+        if (window.APP_BASE_URL) {
+            const _origFetch = window.fetch;
+            window.fetch = function (input, init) {
+                if (typeof input === 'string' && input.startsWith('/') && !input.startsWith('//') && !input.startsWith(window.APP_BASE_URL)) {
+                    input = window.APP_BASE_URL + input;
+                }
+                return _origFetch.call(this, input, init);
+            };
+        }
+    </script>
 </head>
 <body>
 <div class="erp-wrapper">

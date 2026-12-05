@@ -26,6 +26,12 @@ abstract class Controller
             throw new RuntimeException("Vista no encontrada: {$viewPath}");
         }
 
+        $rawPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        $baseUrl = defined('BASE_URL') ? BASE_URL : '';
+        if ($baseUrl !== '' && str_starts_with($rawPath, $baseUrl)) {
+            $rawPath = substr($rawPath, strlen($baseUrl)) ?: '/';
+        }
+
         // Variables globales disponibles automáticamente en todas las vistas
         $sharedData = [
             'appConfig'   => $this->appConfig,
@@ -33,11 +39,12 @@ abstract class Controller
             'csrfToken'   => Csrf::token(),
             'csrfField'   => Csrf::field(),
             'flashes'     => Session::getFlashes(),
-            'currentPath' => parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/',
+            'currentPath' => $rawPath,
         ];
 
         extract(array_merge($sharedData, $data), EXTR_SKIP);
 
+        ob_start();
         if ($useLayout) {
             require BASE_PATH . '/src/Views/layouts/header.php';
             require BASE_PATH . '/src/Views/layouts/sidebar.php';
@@ -46,6 +53,14 @@ abstract class Controller
         } else {
             require $fullViewFile;
         }
+        $html = (string) ob_get_clean();
+
+        // Si se ejecuta en subcarpeta de XAMPP (ej. /mini-erp-ventas/public), prefijar rutas internas
+        if ($baseUrl !== '') {
+            $html = preg_replace('#\b(href|src|action)="/(?!/)#', '$1="' . $baseUrl . '/', $html) ?? $html;
+        }
+
+        echo $html;
     }
 
     /**
@@ -64,6 +79,10 @@ abstract class Controller
      */
     protected function redirect(string $path): void
     {
+        $baseUrl = defined('BASE_URL') ? BASE_URL : '';
+        if ($baseUrl !== '' && str_starts_with($path, '/') && !str_starts_with($path, $baseUrl)) {
+            $path = $baseUrl . $path;
+        }
         header('Location: ' . $path);
         exit;
     }

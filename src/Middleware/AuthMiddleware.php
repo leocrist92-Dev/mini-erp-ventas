@@ -29,7 +29,8 @@ class AuthMiddleware
             }
 
             Session::flash('warning', 'Debe iniciar sesión para acceder al sistema.');
-            header('Location: /login');
+            $loginUrl = (defined('BASE_URL') ? BASE_URL : '') . '/login';
+            header('Location: ' . $loginUrl);
             exit;
         }
 
@@ -50,7 +51,8 @@ class AuthMiddleware
             }
 
             Session::flash('warning', 'Tu sesión expiró tras 30 minutos de inactividad.');
-            header('Location: /login');
+            $loginUrl = (defined('BASE_URL') ? BASE_URL : '') . '/login';
+            header('Location: ' . $loginUrl);
             exit;
         }
 

@@ -19,18 +19,24 @@
 <!-- SweetAlert2 JS -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
 <script>
-// Configuración global de CSRF y menú móvil
 document.addEventListener('DOMContentLoaded', function () {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
-    // Inyectar automáticamente token CSRF en todas las peticiones AJAX jQuery
+    // Inyectar automáticamente token CSRF y prefijo de subdirectorio en todas las peticiones AJAX jQuery
     if (window.jQuery) {
         $.ajaxSetup({
             headers: { 'X-CSRF-TOKEN': csrfToken }
         });
+        if (window.APP_BASE_URL) {
+            $.ajaxPrefilter(function (options) {
+                if (options.url && options.url.startsWith('/') && !options.url.startsWith('//') && !options.url.startsWith(window.APP_BASE_URL)) {
+                    options.url = window.APP_BASE_URL + options.url;
+                }
+            });
+        }
     }
 
     // Toggle Sidebar en pantallas móviles/tablets
