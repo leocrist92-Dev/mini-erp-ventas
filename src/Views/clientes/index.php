@@ -196,7 +196,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalEdit = new bootstrap.Modal(document.getElementById('modalEditarCliente'));
     document.querySelectorAll('.btn-editar-cliente').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById('formEditarCliente').action = `/clientes/${btn.dataset.id}/actualizar`;
+            const baseUrl = window.APP_BASE_URL || '';
+            document.getElementById('formEditarCliente').action = `${baseUrl}/clientes/${btn.dataset.id}/actualizar`;
             document.getElementById('editCliTipo').value   = btn.dataset.tipo;
             document.getElementById('editCliDoc').value    = btn.dataset.doc;
             document.getElementById('editCliNombre').value = btn.dataset.nombre;

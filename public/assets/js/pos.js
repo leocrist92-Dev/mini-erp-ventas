@@ -328,7 +328,9 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             if (accionFinal.isConfirmed && result.pdf_url) {
-                window.open(result.pdf_url, '_blank');
+                const baseUrl = window.APP_BASE_URL || '';
+                const pdfFullUrl = result.pdf_url.startsWith(baseUrl) ? result.pdf_url : baseUrl + result.pdf_url;
+                window.open(pdfFullUrl, '_blank');
             }
         } catch (err) {
             Swal.fire({

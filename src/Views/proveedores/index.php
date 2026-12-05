@@ -184,7 +184,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalEdit = new bootstrap.Modal(document.getElementById('modalEditarProveedor'));
     document.querySelectorAll('.btn-editar-proveedor').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById('formEditarProveedor').action = `/proveedores/${btn.dataset.id}/actualizar`;
+            const baseUrl = window.APP_BASE_URL || '';
+            document.getElementById('formEditarProveedor').action = `${baseUrl}/proveedores/${btn.dataset.id}/actualizar`;
             document.getElementById('editProvNit').value      = btn.dataset.nit;
             document.getElementById('editProvRazon').value    = btn.dataset.razon;
             document.getElementById('editProvContacto').value = btn.dataset.contacto;

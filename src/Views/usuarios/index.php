@@ -175,7 +175,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalEditar = new bootstrap.Modal(document.getElementById('modalEditarUsuario'));
     document.querySelectorAll('.btn-editar-usuario').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById('formEditarUsuario').action = `/usuarios/${btn.dataset.id}/actualizar`;
+            const baseUrl = window.APP_BASE_URL || '';
+            document.getElementById('formEditarUsuario').action = `${baseUrl}/usuarios/${btn.dataset.id}/actualizar`;
             document.getElementById('editNombre').value = btn.dataset.nombre;
             document.getElementById('editEmail').value  = btn.dataset.email;
             document.getElementById('editRol').value    = btn.dataset.rol;

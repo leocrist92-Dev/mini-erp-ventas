@@ -129,7 +129,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalEdit = new bootstrap.Modal(document.getElementById('modalEditarCategoria'));
     document.querySelectorAll('.btn-editar-categoria').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById('formEditarCategoria').action = `/categorias/${btn.dataset.id}/actualizar`;
+            const baseUrl = window.APP_BASE_URL || '';
+            document.getElementById('formEditarCategoria').action = `${baseUrl}/categorias/${btn.dataset.id}/actualizar`;
             document.getElementById('editCatNombre').value = btn.dataset.nombre;
             document.getElementById('editCatDesc').value   = btn.dataset.descripcion;
             document.getElementById('editCatEstado').value = btn.dataset.estado;

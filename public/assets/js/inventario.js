@@ -25,7 +25,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 const nombre = btn.dataset.nombre;
                 const stock  = btn.dataset.stock;
 
-                formAjuste.action = `/productos/${id}/ajuste`;
+                const baseUrl = window.APP_BASE_URL || '';
+                formAjuste.action = `${baseUrl}/productos/${id}/ajuste`;
                 document.getElementById('ajusteProductoInfo').textContent = `[${sku}] ${nombre}`;
                 document.getElementById('ajusteStockActual').textContent  = stock;
                 document.getElementById('ajusteCantidad').value           = '';
